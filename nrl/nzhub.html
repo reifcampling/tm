@@ -1,0 +1,200 @@
+[% # text to be displayed within <title></title>
+page_title = "Rugby League Tickets | Buy Tickets | Ticketmaster Australia, Official Tickets" %]
+[% static_has_responsive_header_footer = 1; enable_leader_board = 0; %]
+[% PROCESS "layout/frame/top.tt" %]
+<!--cut for on sale--
+ <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="" /><meta name="rating" content="general" />--->
+<!--libs--->
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<link href="https://s1.ticketm.net/tm/en-au/img/static/fonts/averta.css" type="text/css" rel="stylesheet" />
+<link href="https://s1.ticketm.net/tm/en-au/img/static/nrl/2026/font/tp2_font.css" type="text/css" rel="stylesheet" />
+
+<style type="text/css">
+:root {
+		--tm-blue:#024ddf;/*2,77,223*/
+		--tm-black:#121212;
+		--nrl-blk:#111111;
+		--nrl-grey:#444444;
+		--nrl-gree:#00CF5D;
+		--nrlw-gree:#00DCBE;
+		--soo-blue:#5EAEE0;
+		--soo-red:#83003F;
+		--rlwc-blue:#051E41;
+		--rlwc-crem:#F3F3E1;	
+		--drag-red:#e82c2a;	
+	  }	
+#mainContent{padding: 0px 0px 0px 0px !important;background: #121212;}
+@media only screen and (min-width: 0px) and (max-width: 999.99px){	
+	.frame{width: 100% !important;} /*FIX FOR TM HEADER CODE !!!! IMPORTANT*/ 
+	#mainContent{padding: 0px 0px 0px 0px !important;background: #121212;}
+}
+@media only screen and (min-width: 1000px){	
+	.frame{width: 100% !important;} /*FIX FOR TM HEADER CODE */
+	#mainContent{padding: 0px 0px 0px 0px !important;background: #121212;}
+}	
+
+@media only screen and (min-width: 1000px) {	
+	#rugbylContainer{width:100%;height:auto;margin:0 auto;display:block;padding:1px;background:var(--tm-black);position:relative;box-sizing: border-box !important;overflow:hidden;}
+
+	#rugbylHeader{width:100%;height:400px;display:flex;justify-content: center;align-items: center;margin:0px auto;background:linear-gradient(180deg,rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 1) 100%),url('https://s1.ticketm.net/tm/en-au/img/static/rugby/rugby_header_desk.jpg') no-repeat center center, var(--nrl-blk);background-size:cover;}
+	#rugbylHeader img{width:390px;height:auto;margin:50px auto; display:block;}
+	.tmTextWrapper{width:auto;height:120px;display:inline-block;position: relative;}
+	.tmUnderline{width:100%;height:auto;background:var(--tm-blue);border-top:8px solid var(--tm-blue);bottom:10%;left:5%;position:absolute;z-index:15;content:"";}
+	#rugbylHeader h1{font-family:"Averta","Open Sans",  sans-serif;font-size:60px;line-height:78px;font-weight:900; color:#fff;text-align:left;padding:1px 0px 1px 0px;margin:40px 0px 0px 0px;text-transform: uppercase;position:relative;z-index:16;display:inline-block;}
+	
+	#rugbyEventWrap{width:100%;max-width:942px;height:auto;margin:-50px auto 50px;padding:20px;display:flex;flex-wrap: wrap;position:relative;align-content: center;justify-content: center;column-gap:20px;row-gap: 20px;background:linear-gradient(180deg,rgba(235, 235, 235, .5) 60%, rgba(235, 235, 235, .3) 100%);border-radius:15px;}
+	#rugbyEventWrap a{text-decoration: none;}
+	.rugbyTile{width:300px;height:200px;margin:0px;padding:0px;display:inline-block;border-radius:10px;position:relative;cursor:pointer;user-select:none;box-sizing: border-box !important;}
+	.rugbyTileHero{width:100%;height:auto;display:flex;margin:0px auto;position:relative;z-index: 9;}
+	.rugbyTileHero img{width:300px;height:154px;position:relative;z-index: 9;}
+	.rugbyTileDate{width:100%;height:42px;border-radius:0px 0px 7px 7px}
+	.rugbyTileDate h2{font-family:"Averta","Open Sans",  sans-serif;font-size:18px;line-height:18px;font-weight:900; text-align:center;padding:13px 0px 11px 0px;margin:0px 0px 0px 0px;}
+	.rugbyTileDate h3{font-family:"Averta","Open Sans",  sans-serif;font-size:16px;line-height:16px;font-weight:900; text-align:center;padding:5px 0px 5px 0px;margin:0px 0px 0px 0px;}
+	.rugbyCta{width:40px;height:40px;border-radius:20px;right:-10px;top:80px;position: absolute;display:block;z-index: 10;box-sizing: border-box !important;}
+	.rugbyArrow{width:40px;height:40px;background: url("https://s1.ticketm.net/tm/en-au/img/static/rugby/rugby_arrow_img.svg") no-repeat center center;}
+}
+
+@media only screen and (max-width: 999.99px) {	
+	#rugbylContainer{width:100%;height:auto;margin:0 auto;display:block;padding:1px;background:var(--tm-black);position:relative;box-sizing: border-box !important;}
+
+	#rugbylHeader{width:100%;height:400px;display:flex;justify-content: center;align-items: center;margin:0px auto;background:linear-gradient(180deg,rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 1) 100%),url('https://s1.ticketm.net/tm/en-au/img/static/rugby/rugby_header_mob.jpg') no-repeat center center, var(--nrl-blk);background-size:cover;}
+	#rugbylHeader img{width:390px;height:auto;margin:50px auto; display:block;}
+	.tmTextWrapper{width:auto;height:auto;display:inline-block;position: relative;}
+	.tmUnderline{width:100%;height:auto;background:var(--tm-blue);border-top:8px solid var(--tm-blue);bottom:10%;left:5%;position:absolute;z-index:15;content:"";}
+	#rugbylHeader h1{font-family:"Averta","Open Sans",  sans-serif;font-size:60px;line-height:65px;font-weight:900; color:#fff;text-align:left;padding:1px 0px 1px 0px;margin:0px 0px 0px 0px;text-transform: uppercase;position:relative;z-index:16;display:inline-block;}
+	
+	#rugbyEventWrap{width:92%;max-width:1000px;height:auto;margin:-50px auto 50px;padding:10px;display:flex;flex-wrap: wrap;position:relative;align-content: center;justify-content: center;column-gap:20px;row-gap: 20px;background:linear-gradient(180deg,rgba(235, 235, 235, .5) 60%, rgba(235, 235, 235, .3) 100%);border-radius:15px;}
+	#rugbyEventWrap a{width:100%;display:block;margin:0px auto;text-decoration: none;}
+	.rugbyTile{width:100%;max-width:500px;height:200px;margin:0px auto;padding:0px;display:block;border-radius:10px;position:relative;cursor:pointer;user-select:none;box-sizing: border-box !important;}
+	.rugbyTileHero{width:100%;height:auto;display:flex;margin:0px auto;position:relative;z-index: 9;justify-content: center;}
+	.rugbyTileHero img{width:300px;height:154px;position:relative;z-index: 9;}
+	.rugbyTileDate{width:100%;height:42px;border-radius:0px 0px 7px 7px}
+	.rugbyTileDate h2{font-family:"Averta","Open Sans",  sans-serif;font-size:18px;line-height:18px;font-weight:900; text-align:center;padding:13px 0px 11px 0px;margin:0px 0px 0px 0px;}
+	.rugbyTileDate h3{font-family:"Averta","Open Sans",  sans-serif;font-size:16px;line-height:16px;font-weight:900; text-align:center;padding:5px 0px 5px 0px;margin:0px 0px 0px 0px;}
+	.rugbyCta{width:40px;height:40px;border-radius:20px;right:-10px;top:80px;position: absolute;display:block;z-index: 10;box-sizing: border-box !important;}
+	.rugbyArrow{width:40px;height:40px;background: url("https://s1.ticketm.net/tm/en-au/img/static/rugby/rugby_arrow_img.svg") no-repeat center center;}
+
+}
+
+@media only screen and (max-width: 499.99px) {	
+	.tmTextWrapper{width:auto;height:auto;display:inline-block;position: relative;}
+	.tmUnderline{width:100%;height:auto;background:var(--tm-blue);border-top:6px solid var(--tm-blue);bottom:10%;left:5%;position:absolute;z-index:15;content:"";}
+	#rugbylHeader h1{font-family:"Averta","Open Sans",  sans-serif;font-size:40px;line-height:44px;font-weight:900; color:#fff;text-align:left;padding:1px 0px 1px 0px;margin:0px 0px 0px 0px;text-transform: uppercase;position:relative;z-index:16;display:inline-block;}
+}
+
+/*branded tiles*/
+#nrlTile.rugbyTile{background:var(--nrl-gree);border:2px solid var(--nrl-blk);}
+#nrlTile .rugbyTileDate{background:var(--nrl-blk);}
+#nrlTile .rugbyTileDate h2{color:#fff;}
+#nrlTile .rugbyCta{background-color:var(--nrl-gree);box-shadow: inset 0px 0px 0px 2px var(--nrl-blk);}
+
+#nrlwTile.rugbyTile{background:var(--nrlw-gree);border:2px solid var(--nrl-blk);}
+#nrlwTile .rugbyTileDate{background:var(--nrl-blk);}
+#nrlwTile .rugbyTileDate h3{color:#fff;}
+#nrlwTile .rugbyCta{background-color:var(--nrlw-gree);box-shadow: inset 0px 0px 0px 2px var(--nrl-blk);}
+
+#soowTile.rugbyTile{background:var(--tm-black);border:2px solid #C8C8C8;}
+#soowTile .rugbyTileDate{background:#343434;}
+#soowTile .rugbyTileDate h2{color:#fff;}
+#soowTile .rugbyCta{background:linear-gradient(to right,#83003F 50%, #5EAEE0 50%);}
+
+#soomTile.rugbyTile{background:var(--tm-black);border:2px solid #C8C8C8;}
+#soomTile .rugbyTileDate{background:#343434;}
+#soomTile .rugbyTileDate h2{color:#fff;}
+#soomTile .rugbyCta{background:linear-gradient(to right,#83003F 50%, #5EAEE0 50%);}
+
+#rlwcTile.rugbyTile{background:var(--rlwc-blue);border:2px solid var(--rlwc-crem);}
+#rlwcTile .rugbyTileDate{background:var(--rlwc-crem);}
+#rlwcTile .rugbyTileDate h2{color:var(--rlwc-blue);}
+#rlwcTile .rugbyCta{background-color:var(--rlwc-crem);}
+
+#rlVegasTile.rugbyTile{background:var(--nrl-gree);border:2px solid var(--nrl-blk);}
+#rlVegasTile .rugbyTileDate{background:var(--nrl-blk);}
+#rlVegasTile .rugbyTileDate h2{color:#fff;}
+#rlVegasTile .rugbyCta{background-color:var(--nrl-gree);box-shadow: inset 0px 0px 0px 2px var(--nrl-blk);}
+
+#finalsTile.rugbyTile{background:#111111;border:2px solid var(--nrl-blk);}
+#finalsTile .rugbyTileDate{background:var(--nrl-blk);}
+#finalsTile .rugbyTileDate h3{color:#fff;}
+#finalsTile .rugbyCta{background-color:#9b795d;box-shadow: inset 0px 0px 0px 2px var(--nrl-blk);}
+
+#dragTile.rugbyTile{background:var(--nrl-grey);border:2px solid var(--nrl-blk);}
+#dragTile .rugbyTileDate{background:var(--nrl-blk);}
+#dragTile .rugbyTileDate h3{color:#fff;}
+#dragTile .rugbyCta{background-color:var(--nrl-grey);box-shadow: inset 0px 0px 0px 2px var(--nrl-blk);}
+
+#warTile.rugbyTile{background:#151f6d;border:2px solid var(--nrl-blk);}
+#warTile .rugbyTileDate{background:var(--nrl-blk);}
+#warTile .rugbyTileDate h2{color:#fff;}
+#warTile .rugbyCta{background-color:#151f6d;box-shadow: inset 0px 0px 0px 2px var(--nrl-blk);}
+</style>
+
+<!---BODY CONTENT ETC----->
+
+<div id="rugbylContainer">
+
+	<!--header-->
+	<div id="rugbylHeader">
+		<div class="tmTextWrapper"><h1>Rugby League</h1><div class="tmUnderline"></div></div>
+	</div>
+
+	<div id="rugbyEventWrap">
+		<!--nrl--
+		<a href="https://www.ticketmaster.com.au/nrl"><div id="nrlTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_nrl_b_logo.svg" alt="NRL"></div>
+			<div class="rugbyTileDate"><h2>NRL Telstra Premiership</h2></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div></a>-->
+		<!--nrlw https://www.ticketmaster.com.au/artist/2845681--
+		<a href="https://www.ticketmaster.com.au/search?q=nrlw"><div id="nrlwTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_nrlw_b_logo.svg" alt="NRLW"></div>
+			<div class="rugbyTileDate"><h3>NRL Telstra<br />Women's Premiership</h3></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div></a>-->
+		<!--finals
+		<a href="https://www.ticketmaster.com.au/nrl-finals"><div id="finalsTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_nrl_gf_logo.svg" alt="NRL Grand Final"></div>
+			<div class="rugbyTileDate"><h3>NRL & NRLW Telstra Premiership<br />Grand Final</h3></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div></a>
+		<!--State of origin women
+		<a href="https://www.ticketmaster.com.au/ampol-womens-state-of-origin-tickets/artist/2989090"><div id="soowTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_soow_logo.svg" alt="Men's State Of Origin"></div>
+			<div class="rugbyTileDate"><h2>30 April &amp; 28 May 2026</h2></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div>-->
+		<!--state of origin men-->
+		<a href="https://www.ticketmaster.co.nz/state-of-origin-tickets/artist/17838"><div id="soomTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_soom_logo.svg" alt="Men's State Of Origin"></div>
+			<div class="rugbyTileDate"><h2>16 July 2027</h2></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div></a>
+		<!--warriors v dragons-->
+		<a href="https://www.ticketmaster.co.nz/nrl-telstra-premiership-dragons-v-warriors-auckland-13-06-2027/event/24006578957F2025"><div id="dragTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_drag_war_logo.svg" alt="Dragons v Warriors"></div>
+			<div class="rugbyTileDate"><h3>Dragons V Warriors<br />13 July 2027</h3></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div></a>
+		<!--warriors season-->
+		<a href="https://www.ticketmaster.co.nz/one-new-zealand-warriors-tickets/artist/1297217"><div id="warTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_war_logo.svg" alt="Dragons v Warriors"></div>
+			<div class="rugbyTileDate"><h3>One New Zealand Warriors<br />2027 Season</h3></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div></a>
+		<!--title--
+		<a href="https://www.ticketmaster.com/event/170064ADB5ACFD6C"><div id="rlVegasTile" class="rugbyTile">
+			<div class="rugbyTileHero"><img src="https://s1.ticketm.net/tm/en-au/img/static/rugby/rug_vegas_logo.svg" alt="Rugby League Las Vegas"></div>
+			<div class="rugbyTileDate"><h2>27 Feb 2027</h2></div>
+			<div class="rugbyCta"><div class="rugbyArrow"></div></div>
+		</div></a>-->
+	</div>
+
+
+</div>
+
+
+<script type="text/javascript">
+
+	
+</script>	
+[% PROCESS "layout/frame/bottom.tt" %]
