@@ -1,0 +1,777 @@
+<!--libs--->
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<link href="https://s1.ticketm.net/tm/en-au/img/static/fonts/averta.css" type="text/css" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+
+
+<style type="text/css">
+	:root {
+		--tm-blue:#024ddf;
+		--tm-black:#121212;
+        --tm-dgrey:#1f262d;
+        --tm-lgrey:#646464;    
+        
+		--ao-blue:#0073b2;
+		--ao-bblue:#0078ff;
+        --ao-lblue:rgba(0,115,178,.1);
+		--ao-dblue:#1e2886; 
+	  }
+      html{height:100%;}
+      body{background:var(--tm-black);margin:0;font-family: "Averta", sans-serif, fallback;}	
+      *{font-family: "Averta", sans-serif, fallback;}	
+    /*data content*/  
+    #aoDataContent{background:var(--tm-black);width:100%;height:100%;margin:0px;padding:0px;z-index:20;}
+    #aoDataMod{background:var(--tm-blue);width:100%;max-width:1100px;height:auto;margin:20px auto;padding:50px;box-sizing:border-box;display:block;border-radius:20px;}
+    #aoDataHeader{width:100%;height:auto;}
+    #aoDataForms{width:100%;height:auto;display:block;margin:0;padding:0;position:relative;}
+    #aoDataMod h1{font-size:50px;line-height:50px;font-weight:900;text-align: left;color:#fff;margin:0px;padding:0px;}
+    #aoDataMod h2{font-size:35px;line-height:35px;font-weight:900;text-align: left;color:#fff;margin:0px;padding:0px;}
+
+    .aoDataWrap{width:100%;height:auto;margin:0px 0px;padding:45px 0px 50px 0px;display:none;flex-wrap:wrap;justify-content: space-between;border-bottom:2px solid #fff;position: relative;box-sizing: border-box;}
+    .aoField{width:auto;min-width:45%;height:auto;display:flex;flex-wrap:wrap;justify-content: space-between;align-items: center;margin:0px;}
+    .aoFieldx2{width:auto;min-width:100%;height:auto;display:flex;flex-wrap:wrap;justify-content: space-between;margin:0px;}
+    .aoField label, .aoFieldx2 label{font-size:22px;font-weight:normal;color:#fff;margin:0px 20px 0px 0px;display:inline-block;}
+    .aoField input{height:24px;font-size:18px;font-weight:normal;color:var(--tm-black);margin:5px 0px 5px 0px;display:inline-block;border-radius:5px;outline:0;border:0;padding:10px;box-sizing:border-box;}
+    .aoFieldx2 input{width:50% !important;height:24px;font-size:14px;font-weight:normal;color:var(--tm-black);margin:5px 0px 5px 0px;display:inline-block;border-radius:5px;outline:0;border:0;padding:10px;box-sizing:border-box;}
+    /*buttons*/
+    .aoBtnWrap{width:100%;max-width:1100px;height:auto;margin:0px auto;padding:25px 0px;box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items: flex-end;justify-content: space-between;column-gap:5px;row-gap:5px;box-sizing: border-box;}
+    .aoDataBtn{width:auto;height:auto;color:#fff;font-size:16px;font-weight:normal;padding:4px 20px 5px 20px;background:var(--tm-dgrey);display:inline-block;cursor:pointer;border-radius:5px;box-sizing: border-box;transition:ease-in-out .3s all;user-select:none;}
+    .aoDataBtn:hover{opacity:.9;}
+    .aoDataRemove{position:absolute;top:10px;right:0px;padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/remove_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    #aoDataAdd{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/add_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    #aoDataGenerate{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/generate_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    #aoDataCopy{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/copy_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    .aoCreateStringBtn{width:auto;height:24px;padding:2px 10px 0px 25px;margin:0px 0px 0px 0px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/forge_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 6px top 5px;color:#fff;font-size:14px;font-weight:normal;display:inline-block;cursor:pointer;border-radius:5px;box-sizing: border-box;transition:ease-in-out .3s all;user-select:none;}
+    .aoTestFilterBtn{width:auto;height:24px;padding:2px 10px 0px 25px;margin:0px 0px 0px 0px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/link_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 6px top 5px;color:#fff;font-size:14px;font-weight:normal;display:inline-block;cursor:pointer;border-radius:5px;box-sizing: border-box;transition:ease-in-out .3s all;user-select:none;}
+    #aoStringCopy{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/copy_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    #aoStringInsert, #aoDataImportLive{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/insert_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    #aoDataImportPaste{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/paste_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    .aoCloseBtn{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/close_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;float: right;border:1px solid #fff}
+    #aoDataSave{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/save_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    #aoLoadPasted{padding:4px 20px 5px 35px;background:url("https://s1.ticketm.net/tm/en-au/img/static/tools/data-cms/load_ico.svg") no-repeat,var(--tm-dgrey);background-size:15px;background-position:left 10px top 8px;box-sizing: border-box;}
+    /*drop down*/
+    .aoDropDownMod{width:auto;max-width:626px;height:auto;display:block;border-radius:0px 10px 10px 10px;display:flex;flex-wrap:wrap;align-items: flex-start;padding:10px;background:rgba(250,250,250,.75);box-sizing: border-box;}
+    .aoDropDown{width:200px;overflow-y: scroll;overflow-x:auto; max-height: 350px;display:inline-block;vertical-align: top;background:#fff;border-radius:5px;margin:0px 1px;padding:0px 0px 5px 0px;user-select: none;}
+    .aoDropDownHeader{width:100%;height:26px;margin:0px;padding:3px 0px 3px 0px;display:block;background:var(--tm-black);border-radius:5px 5px 0px 0px;text-align: left;box-sizing:border-box;}
+    .aoDropDownHeader h3{font-size:20px;line-height:20px;font-weight:500;text-align: left;color:#fff;margin:0px;padding:0px 0px;display:inline-block;}
+    .aoDataCheckBox{width:16px;height:16px;margin:2px 10px 0px 10px;display:inline-block;box-sizing:border-box;border-radius:5px;vertical-align: top;}
+    .aoDataCheckBoxOn{background:url("tick_ico.svg") no-repeat,var(--tm-blue);border:0px solid var(--tm-blue);background-size:18px 18px;background-position:left 0px top -2px;}
+    .aoDataCheckBoxOff{background:#fff;border:2px solid var(--tm-blue);}
+    .aoDataCrossBox{width:18px;height:18px;margin:1px 10px 0px 9px;display:inline-block;box-sizing:border-box;border-radius:5px;vertical-align: top;transition: ease-in-out .3s all;box-sizing: border-box;}
+    .aoDataCrossBoxOn{background:url("cross_ico.svg") no-repeat,#fff;border:2px solid #fff;background-size:17px 17px;background-position:left -1px top -1px;}
+    .aoDataCrossBoxOff{background:transparent;border:2px solid #fff;background-size:17px 17px;background-position:left -1px top -1px;}
+    .aoDataDropDownBtn{padding:2px 0px;display:flex;flex-wrap:nowrap;box-sizing:border-box;cursor:pointer;}
+    .aoDataDropDownBtnDisabled{cursor:default !important;}
+    .aoDataDropDownBtn p{font-size:16px;line-height:18px;font-weight:500;text-align: left;color:var(--tm-black);margin:1px 0px 0px 0px;padding:0px;display:inline-block;vertical-align: top;}
+    #aoUrlString{height:auto;min-height:22px;width:100%;background:#fff;margin:0px 0px;display:block;border-radius:5px;outline:0;border:1px solid var(--tm-black);padding:2px 10px;box-sizing:border-box;white-space: wrap;overflow: clip;line-break: anywhere;}
+    #aoUrlString p{text-overflow: ellipsis;overflow: hidden;padding:0px;margin:0px;font-size:16px;line-height:16px;font-weight:normal;color:var(--tm-black);}
+    .aoTabWrap{width:100%;max-width:626px;height:auto;display:block;margin:0;padding:0;text-align: left;}
+    .aoDropDownTab{height:auto;width:auto;display:inline-block;;padding:5px 10px;box-sizing: border-box;margin:0px 2px 0px 0px;border-radius:10px 10px 0px 0px;user-select: none;}
+    .aoTabOn{background:rgba(250,250,250,.75);color:var(--tm-black);font-size:18;font-weight:600;}
+    .aoTabOff{background:rgba(0,0,0,.75);color:#fff;font-size:18;font-weight:600;cursor:pointer;}
+    .aoDropDownOn{display:block;}
+    .aoDropDownOff{display:none;}
+    .menuFadeOn{opacity:.4;}
+    .menuFadeOff{opacity:1;}
+    /*output*/
+    #aoDataOutput{width:100%;max-width:1100px;height:auto;margin:0px auto;padding:0px;box-sizing:border-box;display:block;}
+    #aoDataOutput input{height:100px;width:100%;font-size:18px;font-weight:normal;color:var(--tm-black);margin:0px 0px;display:inline-block;border-radius:5px;outline:0;border:1px solid var(--tm-black);padding:10px;box-sizing:border-box;}  
+    #aoOutput{height:auto;min-height:46px;width:100%;font-size:18px;font-weight:normal;color:var(--tm-black);background:#fff;margin:10px 0px;display:inline-block;border-radius:5px;outline:0;border:1px solid var(--tm-black);padding:10px;box-sizing:border-box;} 
+
+
+    /*light box*/
+    .aoDataLbWrap{width:100%;height:100%;background:rgba(0,0,0,.5);z-index:100;position: fixed;top:0;left:0;right:0;margin:0 auto;flex-wrap: wrap;flex-wrap: nowrap;justify-content: center;flex-direction: column;align-items: center;display:none;}
+    .aoDataLbCont{width:350px;min-height:150px;height:auto;padding:20px;background:#fff;display:flex;flex-wrap: wrap;justify-content: space-between;align-items: center;border-radius:20px;}
+    .aoDataLbField{width:626px;min-height:150px;height:auto;padding:20px;background:#fff;display:flex;flex-wrap: wrap;justify-content: space-between;align-items: center;border-radius:20px;}
+    .aoFieldlb{width:100%;min-width:100%;height:auto;display:flex;flex-wrap:wrap;justify-content: space-between;margin:0px;}
+    .aoDataLbField .aoFieldlb textarea {width: 100% !important;min-height: 250px;font-size: 14px;font-weight: normal;color: var(--tm-black);margin: 5px 0px 5px 0px;display: inline-block;border-radius: 5px;outline: 0;border: 0;padding: 10px;background:#efefef;border:1px solid #000;box-sizing: border-box;}
+    .aoDataLbCont h1, .aoDataLbField h1{font-size:28px;line-height:30px;font-weight:900;color:var(--tm-black);margin:0px;padding:0px;text-align: center;}   
+    .aoDataLbField h2{font-size:24px;line-height:24px;font-weight:900;color:var(--tm-black);margin:0px;padding:0px;text-align: center;}   
+    .aoLbBtn{width:75px;height:auto;padding:4px 15px;margin:0px;border-radius:5px;color:#fff;text-align: center;display:inline-block;cursor:pointer}
+    .aoLbBtnNo{background:var(--tm-lgrey);}
+    .aoLbBtnYes{background:var(--tm-blue)}
+    #dataCopiedNotification{width:300px;height:80px;position: fixed;top:50px;left:0;right:0;margin:0px auto;background:var(--tm-blue);border:1px solid #fff;border-radius:8px;display:none;align-items: center;justify-content: center;overflow: hidden;box-shadow:0px 0px 4px 8px rgba(0,0,0,.2);}
+    #dataCopiedNotification span{height:8px;width:100%;position: absolute;bottom:0;left:0;right:0;background:var(--ao-dblue);animation: slide 2s linear;}
+    #dataCopiedNotification p{font-size:22px;line-height:22px;font-weight:900;color:#fff;margin:0px;padding:0px;text-align: center;}
+
+    @keyframes slide {
+        from{width:100%;}
+        to{width:0;}
+	}
+
+
+    /*preview tiles*/
+    #aoPreviewDesk{background: url('https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/ao27_Oct08_header_2800x1128.jpg') center center no-repeat, #0078ff;background-size: 2000px auto;width:100%;max-width:1350px;height:auto;margin:20px auto;padding:50px 0px;box-sizing:border-box;display:block;border-radius:20px;}
+    #aoPreviewMob{width:550px;height:auto;background: url('https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/ao27_Oct08_header_1000x911.jpg') top center no-repeat, #0078ff;background-size: 100% auto;margin:20px auto;padding:50px 50px;box-sizing:border-box;display:block;border-radius:20px;}
+    #aoPreviewDesk h1, #aoPreviewMob h1{width:100% !important;font-family:'poppins', 'Averta', sans-serif;font-size:30px;line-height:30px;text-align: center;font-weight:900;color:#fff;margin:20px auto;padding:0;}
+    #aoFeatureEvents{width:100%;height:150px;display:flex;margin:0px auto;white-space:nowrap;flex-wrap: nowrap;flex-direction: row;align-items:safe center;justify-content:safe center;column-gap: 16px;position:relative;}
+    #aoFeatureEventsMob{width:950px;height:150px;display:flex;margin:0px auto;white-space:nowrap;flex-wrap: nowrap;flex-direction: row;align-items:safe center;justify-content:safe center;column-gap: 16px;position:relative;}
+    #aoFeatureScrollerMob{width:auto;height:auto;margin:50px 0px 20px 0px;padding:0px 0px 10px 0px;overflow: hidden;position: relative;display:block;/*transform: translateX(25%);*/;box-sizing: border-box !important;overflow-x: scroll; overflow-y: hidden; white-space: nowrap;position:relative;}
+
+	 #aoFeatureEvents .aoFeatureEvent{width:235px;height:150px;background:var(--ao-bblue);border-radius:4px;box-shadow:rgb(0 0 0 / 20%) 0px 4px 5px 1px;position:relative;overflow:hidden;cursor:pointer;user-drag: none; -webkit-user-drag: none;user-select: none;-moz-user-select: none; -webkit-user-select: none; -ms-user-select: none;}
+     #aoFeatureEventsMob .aoFeatureEvent{width:150;min-width:150px;height:150px;background:var(--ao-bblue);border-radius:4px;box-shadow:rgb(0 0 0 / 20%) 0px 4px 5px 1px;position:relative;overflow:hidden;user-select:none;}
+	.aoFeatureEvent a{user-drag: none; -webkit-user-drag: none;user-select: none;-moz-user-select: none; -webkit-user-select: none; -ms-user-select: none;}
+	.aoFeatureEvent:hover{box-shadow:rgb(0 0 0 / 30%) 0px 4px 6px 2px;opacity:.95;}
+	.aoFeatTag{height:auto;width:auto;font-family:'poppins', 'Averta', sans-serif;font-size:12px;line-height:12px;text-align: center;font-weight:900;color:var(--ao-dblue);text-transform:uppercase;padding:4px 10px 4px 10px;margin:0px ;border-radius:20px;background:#fff;position:absolute;bottom:8px;right:5px;z-index:111;}
+	.aoFeaturePh{background:rgba(0,0,0,.2);}
+	.aoOrderTag{height:auto;width:auto;font-family:'poppins', 'Averta', sans-serif;font-size:12px;text-align: center;font-weight:900;color:red;text-transform:uppercase;padding:5px 10px 3px 10px;margin:0px ;border-radius:20px;background:#fff;position:absolute;top:8px;left:5px;z-index:111;display:none;}
+	.aoFeatHeroD, .aoFeatHeroM img{position: relative;width:100%; height: 150px; margin: 0px;z-index:110;overflow:hidden;user-drag: none; -webkit-user-drag: none;user-select: none;-moz-user-select: none; -webkit-user-select: none; -ms-user-select: none;}
+	.aoFeatHeroD img, .aoFeatHeroM img{width: 100%; height: 100%; display: block; margin: 0px auto; top: 0; left: 0;position: absolute;object-fit: cover;object-position: top right;user-drag: none; -webkit-user-drag: none;user-select: none;-moz-user-select: none; -webkit-user-select: none; -ms-user-select: none;}
+
+	#aoFeatEventPips{display:none;}
+</style>
+
+<!--field to input URL of json file to read?-->
+
+<!--fields adjust / add lines of json-->
+<div id="aoDataContent">
+
+    <div id="aoDataMod">
+        <h1>AO CAROUSEL BUILDER</h1>
+        <div class="aoDataInstructions">
+            <div>(Step 1) You can import the current carousel from ticketmaster.com.au/ausopen, paste full json data from a previous file or start from scratch by hitting the (+) Add Tile button.</div>
+            <div>(Step 2) Enter the needed information into EVERY field. You can use the 'Create Filters From AO Data' to populate from all current, valid AO event data.</div>
+            <div>(Step 3) Click the "Generate Data &amp; Preview" button. This will fill the output box with the finished data and generate a preview of the carousel for both desktop &amp; mobile.</div>
+            <div>(Step 4) Click the "Generate Carousel Data" button. This will fill the output box with the finished data and generate a preview of the carousel for both desktop &amp; mobile.</div>
+        </div>
+         <div class="aoBtnWrap">
+            <div id="aoDataImportLive" class="aoDataBtn">Import Current Carousel Data</div>
+            <div id="aoDataImportPaste" class="aoDataBtn">Paste Carousel from Previous File</div>
+        </div>
+       <!-- <h2>KEY : VALUE</h2>-->
+        <div id="aoDataForms">
+            <!--data wrap--
+            <div data-form="1" class="aoDataWrap"><div data-formnum="1" class="aoDataBtn aoDataRemove">- Remove</div>
+                <div class="aoField"><label for="name1">Name:</label><input id="name1" name="name1" type="text" placeholder="AO Live" value="AO Live"></div>
+                <div class="aoField"><label for="dateS1">Date Start:</label><input id="dateS1" name="dateS1" type="text" placeholder="22-01-2026"  value="22-01-2026"></div>
+                <div class="aoField"><label for="order1">Order:</label><input id="order1" name="order1" type="text" placeholder="1" value="1"></div>
+                <div class="aoField"><label for="dateE1">Date End:</label><input id="dateE1" name="dateE1" type="text" placeholder="30-01-2026" value="30-01-2026"></div>
+                <div class="aoField"><label for="tag1">Tag:</label><input id="tag1" name="tag1" type="text" placeholder="00 JAN" value="00 JAN"></div>
+                <div class="aoField"><label for="filter1">Filters:</label><input id="filter1" name="filter1" type="text" placeholder="AOLiveURL" value="AOLiveURL"></div>
+                <div class="aoField"><label for="deskimg1">Desk img url:</label><input id="deskimg1" name="deskimg1" type="text" placeholder="https://placehold.co/235x150"  value="https://placehold.co/235x150"></div>            
+                <div class="aoField"><label for="mobimg1">Mob img url:</label><input id="mobimg1" name="mobimg1" type="text" placeholder="https://placehold.co/235x150"  value="https://placehold.co/235x150"></div>        
+            </div>-->
+
+         </div>
+
+        <div class="aoBtnWrap">
+            <div id="aoDataAdd" class="aoDataBtn">Add Tile</div>
+            <div id="aoDataGenerate" class="aoDataBtn">Generate Data &amp; Preview</div>
+        </div>
+        <!--output-->
+        <h2>OUTPUT</h2>
+        <div id="aoDataOutput">
+           <div id="aoOutput"></div>
+           <!--copy output-->
+           <div id="aoDataCopy" class="aoDataBtn">Copy Output</div>
+           <div id="aoDataSave" class="aoDataBtn">Save As</div>
+           <!--<div id="aoDataTest" class="aoDataBtn">Test Carousel</div>-->
+        </div>
+    </div>
+    <!--preview desktop-->
+    <div id="aoPreviewDesk">
+           <h1>Desktop Preview</h1>
+        <div id="aoFeatureScroller">
+			<div id="aoFeatureEvents">
+             
+				<!--cards pop in here-->
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+                <div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+			</div>
+		</div>
+			<div id="aoFeatEventPips">
+				<!--pips pop in here-->
+		</div>
+    </div>
+    <!--preview desktop-->
+    <div id="aoPreviewMob">
+                   <h1>Mobile Preview</h1>
+        <div id="aoFeatureScrollerMob">
+			<div id="aoFeatureEventsMob">
+     
+				<!--cards pop in here-->
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+				<div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+                <div class="aoFeatureEvent aoFeaturePh" data-name="" data-start="" data-end="" data-order="100"></div>
+			</div>
+		</div>
+			<div id="aoFeatEventPips">
+				<!--pips pop in here-->
+		</div>
+    </div>
+
+
+</div>
+<!--copied notice-->
+<div id="dataCopiedNotification"><p>text copied to clipboard...</p><span></span></div>
+<!--light box are you sure-->
+<div id="confirmLb" class="aoDataLbWrap">
+
+    <div class="aoDataLbCont">
+        <h1>Are you sure? This can not be undone!</h1>
+        <div class="aoLbBtn aoLbBtnNo">CANCEL</div>
+        <div class="aoLbBtn aoLbBtnYes">YES</div>
+    </div>
+</div>
+<!--light box drop downs-->
+<div id="forgeLb" class="aoDataLbWrap">
+    <div class="aoTabWrap"><div id="aoPubTab" class="aoDropDownTab aoTabOff">AO PUBLIC</div><!--<div id="aoResTab" class="aoDropDownTab aoTabOn">AO RESERVE</div>--><div class="aoCloseBtn aoDataBtn">Close</div></div>
+    <!--PUBLIC-->
+    <div id="aoPubDropDown" class="aoDropDownMod aoDropDownOn">
+        <p>Select a category header (Experience, Session, Date) to be able to select downstream items.</p>
+        <div id="aoExpDropDown" class="aoDropDown">
+            <div class="aoDropDownHeader" data-input="?expType="><div class="aoDataCrossBox aoDataCrossBoxOff"></div><h3>Experience</h3></div>
+            <!---->
+            <div class="dropDownWrap menuFadeOn"></div>
+        </div><div id="aoSessDropDown" class="aoDropDown">
+            <div class="aoDropDownHeader"  data-input="?seshType="><div class="aoDataCrossBox aoDataCrossBoxOff"></div><h3>Session</h3></div>  
+            <!---->  
+             <div class="dropDownWrap menuFadeOn"></div> 
+        </div><div id="aoDateDropDown" class="aoDropDown">
+            <div class="aoDropDownHeader"  data-input="?dateInc="><div class="aoDataCrossBox aoDataCrossBoxOff"></div><h3>Date</h3></div>
+            <!---->
+             <div class="dropDownWrap menuFadeOn"></div>
+        </div>
+         <!--buttons-->
+                <div class="aoBtnWrap">
+                   <!-- <div id="aoStringCopy" class="aoDataBtn">Copy String</div>-->
+                    <div id="aoStringInsert" class="aoDataBtn">Insert String</div>
+                </div>
+        <div id="aoUrlString"></div>
+    </div>
+    <!--AO RESERVE--
+     <div id="aoResDropDown" class="aoDropDownMod aoDropDownOn">       
+            <div id="aoExpPxDropDown" class="aoDropDown">
+                <div class="aoDropDownHeader" data-input="?expTypePx="><div class="aoDataCrossBox aoDataCrossBoxOff"></div><h3>Experience</h3></div>
+                <!----
+            </div><div id="aoSessPxDropDown" class="aoDropDown">
+                <div class="aoDropDownHeader"  data-input="?seshTypePx="><div class="aoDataCrossBox aoDataCrossBoxOff"></div><h3>Session</h3></div>  
+                <!---- 
+            </div><div id="aoDatePxDropDown" class="aoDropDown">
+                <div class="aoDropDownHeader"  data-input="?dateIncPx="><div class="aoDataCrossBox aoDataCrossBoxOff"></div><h3>Date</h3></div>
+                <!----
+            </div>
+             <!--buttons--
+                    <div class="aoBtnWrap">
+                        <div id="aoStringCopy" class="aoDataBtn">Copy String</div>
+                        <div id="aoStringInsert" class="aoDataBtn">Insert String</div>
+                    </div>
+            <div id="aoUrlString"></div>
+        </div>-->
+</div>
+<!--light box paste data-->
+<div id="importPasteLb" class="aoDataLbWrap">
+    <div class="aoTabWrap"><div id="aoPubTab" class="aoDropDownTab aoTabOff">Paste Data File</div><div class="aoCloseBtn aoDataBtn">Close</div></div>
+    <div class="aoDataLbField">
+        <h2>Paste the full data file text from a previous carousel then click the (load) button at the bottom</h1>
+            <div class="aoFieldlb"><textarea id="pasteDataForm'" name="pasteDataForm" type="text" placeholder="paste text here" value=""></textarea></div>
+                     <!--buttons-->
+                <div class="aoBtnWrap">
+                   <!-- <div id="aoStringCopy" class="aoDataBtn">Copy String</div>-->
+                    <div id="aoLoadPasted" class="aoDataBtn">Load Data</div>
+                </div>
+    </div>
+</div>
+<!---->
+<script type="text/javascript">
+    ///copy output, help step by step. paste in previous data, mmove the remove button to bottom left, update/add icons
+	$j = jQuery.noConflict();
+
+    let outputDiv = $j("#aoOutput")
+    let outputString = ""
+    let combinedString = []
+    let formCount = 1;
+    dateArray = [];
+    expArray = [];
+    sessArray = [];
+    fullSessString = "";
+    fullDateString = "";
+    fullExpString = "";
+
+    $j(document).ready(function () {
+        let loadData = function () {
+
+        dateSet = new Set()
+        expSet = new Set()
+        sessSet = new Set() 
+        expMapFlow = new Map()
+			$j.ajax({
+				type: 'GET',
+				url: 'https://d1qeon7qw4jcrw.cloudfront.net/ao',
+				dataType: 'html',
+				success: function (data) { 
+					dates = JSON.parse(data);
+
+					//step through
+					$j.each(dates, function (key, events) {//date groups
+					$j.each(events, function (eventKey, event) {
+                           let eventFlow = event.discovery_flow.replace("+","_");
+							dateSet.add(event.event_date);//.replace(/[^\w\s]/gi, '').toLowerCase();//removes special characters
+                            expSet.add(event.experience_filter)
+                            sessSet.add(event.session_type)	
+                            expMapFlow.set(event.experience_filter+"",""+eventFlow)						
+							})
+					});
+                   // console.log(expSet)
+                    creatDropDowns()   
+				},
+				error: function (xhr, ajaxOptions, thrownError) { //if the retrieve is unsuccessful then we need to handle that somehow
+				}
+			})          
+    };
+        loadData();       
+    })
+
+//generate the json data to the preview textbox
+    $j(document).on('click', '#aoDataGenerate', function () {
+       outputString = "";
+       combinedString = []
+       document.getElementById("aoOutput").innerHTML = "";
+
+        
+        $j('.aoDataWrap').each(function () {
+                let formNum = $j(this).attr('data-form')
+                let name = $j(this).children('.aoField').children('#name'+formNum+'').val();
+                let order = $j(this).children('.aoField').children('#order'+formNum+'').val();
+                let dateStart = $j(this).children('.aoField').children('#dateS'+formNum+'').val();
+                let dateEnd = $j(this).children('.aoField').children('#dateE'+formNum+'').val();
+                let tag = $j(this).children('.aoField').children('#tag'+formNum+'').val();
+                let filter = $j(this).children('.aoField').children('#filter'+formNum+'').val();
+                let img_d = $j(this).children('.aoField').children('#deskimg'+formNum+'').val();
+                let img_m = $j(this).children('.aoField').children('#mobimg'+formNum+'').val();
+
+            outputString = ('<p>{"name" : "'+name+'",<br />"order" : '+order+',<br />"date_start" : "'+dateStart+'",<br />"date_end" : "'+dateEnd+'",<br />"tag" : "'+tag+'",<br />"exp_filter" : "'+filter+'",<br />"img_d" : "'+img_d+'",<br />"img_m":"'+img_m+'"},</p>')
+           
+
+            combinedString.push(outputString);
+     
+        })
+         //how to remove the last comma ?. messy but works. slices last 5 characters off, add back in the paragraph tag.
+        $j(outputDiv).prepend("<p>[</p>");
+        combinedString = combinedString.join("").slice(0, -5)+"</p>";
+        $j(outputDiv).append(combinedString)
+        $j(outputDiv).append("<p>]</p>");
+
+        setTimeout(generatePreview,500)
+    })
+//create new blank tile 
+let createNewTile = function(){
+
+    let newTile = $j('<div id="tile'+formCount+'" data-form="'+formCount+'" class="aoDataWrap"><div data-formnum="'+formCount+'" class="aoDataBtn aoDataRemove">Remove #'+formCount+'</div><div class="aoField"><label for="name'+formCount+'">Name:</label><input id="name'+formCount+'" name="name'+formCount+'" type="text" placeholder="AO Finals" value="AO Finals"></div><div class="aoField"><label for="dateS'+formCount+'">Date Start:</label><input id="dateS'+formCount+'" name="dateS'+formCount+'" type="text" placeholder="23-01-2026"  value="23-01-2026"></div><div class="aoField"><label for="order'+formCount+'">Order:</label><input id="order'+formCount+'" name="order'+formCount+'" type="text" placeholder="'+formCount+'" value="'+formCount+'"></div><div class="aoField"><label for="dateE'+formCount+'">Date End:</label><input id="dateE'+formCount+'" name="dateE'+formCount+'" type="text" placeholder="31-02-2027" value="31-02-2027"></div><div class="aoField"><label for="tag'+formCount+'">Tag:</label><input id="tag'+formCount+'" name="tag'+formCount+'" type="text" placeholder="01 JAN" value="01 JAN"></div><div class="aoField"><label for="deskimg'+formCount+'">Desk img url:</label><input id="deskimg'+formCount+'" name="deskimg'+formCount+'" type="text" placeholder="https://placehold.co/235x150"  value="https://placehold.co/235x150"></div><div class="aoField"><label for="mobimg'+formCount+'">Mob img url:</label><input id="mobimg'+formCount+'" name="mobimg'+formCount+'" type="text" placeholder="https://placehold.co/235x150"  value="https://placehold.co/235x150"></div><div class="aoField aoFieldx2"><label for="filter'+formCount+'">Filters:</label><div  class="aoCreateStringBtn" data-forge="'+formCount+'">Create Filters From AO Data</div><input id="filter'+formCount+'" name="filter'+formCount+'" type="text" placeholder="AOFinalsURL" value="AOFinalsURL"><div class="aoTestFilterBtn" data-test="'+formCount+'">Test Filter</div></div></div>');
+
+    $j("#aoDataForms").append(newTile);
+    $j("#tile"+formCount+"").fadeIn(1000).css("display","flex");
+    formCount ++
+}
+$j(document).on('click', '#aoDataAdd', function () {
+    createNewTile();
+})
+//import data from current live data 
+let createImportTile = function(){
+        let formCount = 1;
+
+		$j.ajax({
+				type: 'GET',
+				url: 'https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_featureTiles.json',
+				dataType: 'html',
+				success: function (data) { 
+					let featTiles = JSON.parse(data);
+
+
+
+                    //console.log(featTiles)
+					//step through
+					$j.each(featTiles, function (key, value) {//date groups
+                    let name = value.name;
+                    let order = value.order;
+                    let dateStart = value.date_start;
+                    let dateEnd = value.date_end;
+                    let expFilter = value.exp_filter;
+                    let imgD = value.img_d;
+                    let imgM = value.img_m;
+                    let tag = value.tag;
+                            //new tile with pre populated data
+                            let newTile = $j('<div id="tile'+formCount+'" data-form="'+formCount+'" class="aoDataWrap"><div data-formnum="'+formCount+'" class="aoDataBtn aoDataRemove">Remove #'+formCount+'</div><div class="aoField"><label for="name'+formCount+'">Name:</label><input id="name'+formCount+'" name="name'+formCount+'" type="text" placeholder="'+name+'" value="'+name+'"></div><div class="aoField"><label for="dateS'+formCount+'">Date Start:</label><input id="dateS'+formCount+'" name="dateS'+formCount+'" type="text" placeholder="'+dateStart+'"  value="'+dateStart+'"></div><div class="aoField"><label for="order'+order+'">Order:</label><input id="order'+order+'" name="order'+order+'" type="text" placeholder="'+order+'" value="'+order+'"></div><div class="aoField"><label for="dateE'+formCount+'">Date End:</label><input id="dateE'+formCount+'" name="dateE'+formCount+'" type="text" placeholder='+dateEnd+'" value="'+dateEnd+'"></div><div class="aoField"><label for="tag'+formCount+'">Tag:</label><input id="tag'+formCount+'" name="tag'+formCount+'" type="text" placeholder="'+tag+'" value="'+tag+'"></div><div class="aoField"><label for="deskimg'+formCount+'">Desk img url:</label><input id="deskimg'+formCount+'" name="deskimg'+formCount+'" type="text" placeholder="'+imgD+'"  value="'+imgD+'"></div><div class="aoField"><label for="mobimg'+formCount+'">Mob img url:</label><input id="mobimg'+formCount+'" name="mobimg'+formCount+'" type="text" placeholder="'+imgM+'"  value="'+imgM+'"></div><div class="aoField aoFieldx2"><label for="filter'+formCount+'">Filters:</label><div  class="aoCreateStringBtn" data-forge="'+formCount+'">Create Filters From AO Data</div><input id="filter'+formCount+'" name="filter'+formCount+'" type="text" placeholder="'+expFilter+'" value="'+expFilter+'"><div class="aoTestFilterBtn" data-test="'+formCount+'">Test Filter</div></div></div>');
+                            //append
+                            $j("#aoDataForms").append(newTile);
+                            //fade in tile
+                            $j("#tile"+formCount+"").fadeIn(1000).css("display","flex");
+                            formCount ++
+					});
+
+				},
+				error: function (xhr, ajaxOptions, thrownError) { //if the retrieve is unsuccessful then we need to handle that somehow
+				}
+			}) 
+
+}
+$j(document).on('click', '#aoDataImportLive', function () {
+    createImportTile();
+})
+//paste data from previous file
+//import data from current live data 
+let loadPastedTile = function(){
+        let formCount = 1;
+
+		let featTiles = JSON.parse(pastedData);
+
+		//step through
+		$j.each(featTiles, function (key, value) {//date groups
+		let name = value.name;
+		let order = value.order;
+		let dateStart = value.date_start;
+		let dateEnd = value.date_end;
+		let expFilter = value.exp_filter;
+		let imgD = value.img_d;
+		let imgM = value.img_m;
+		let tag = value.tag;
+             //new tile with pre populated data
+            let newTile = $j('<div id="tile'+formCount+'" data-form="'+formCount+'" class="aoDataWrap"><div data-formnum="'+formCount+'" class="aoDataBtn aoDataRemove">Remove #'+formCount+'</div><div class="aoField"><label for="name'+formCount+'">Name:</label><input id="name'+formCount+'" name="name'+formCount+'" type="text" placeholder="'+name+'" value="'+name+'"></div><div class="aoField"><label for="dateS'+formCount+'">Date Start:</label><input id="dateS'+formCount+'" name="dateS'+formCount+'" type="text" placeholder="'+dateStart+'"  value="'+dateStart+'"></div><div class="aoField"><label for="order'+order+'">Order:</label><input id="order'+order+'" name="order'+order+'" type="text" placeholder="'+order+'" value="'+order+'"></div><div class="aoField"><label for="dateE'+formCount+'">Date End:</label><input id="dateE'+formCount+'" name="dateE'+formCount+'" type="text" placeholder='+dateEnd+'" value="'+dateEnd+'"></div><div class="aoField"><label for="tag'+formCount+'">Tag:</label><input id="tag'+formCount+'" name="tag'+formCount+'" type="text" placeholder="'+tag+'" value="'+tag+'"></div><div class="aoField"><label for="deskimg'+formCount+'">Desk img url:</label><input id="deskimg'+formCount+'" name="deskimg'+formCount+'" type="text" placeholder="'+imgD+'"  value="'+imgD+'"></div><div class="aoField"><label for="mobimg'+formCount+'">Mob img url:</label><input id="mobimg'+formCount+'" name="mobimg'+formCount+'" type="text" placeholder="'+imgM+'"  value="'+imgM+'"></div><div class="aoField aoFieldx2"><label for="filter'+formCount+'">Filters:</label><div  class="aoCreateStringBtn" data-forge="'+formCount+'">Create Filters From AO Data</div><input id="filter'+formCount+'" name="filter'+formCount+'" type="text" placeholder="'+expFilter+'" value="'+expFilter+'"><div class="aoTestFilterBtn" data-test="'+formCount+'">Test Filter</div></div></div>');
+                //append
+                $j("#aoDataForms").append(newTile);
+                //fade in tile
+                $j("#tile"+formCount+"").fadeIn(1000).css("display","flex");
+                    formCount ++
+				});
+         //
+
+}
+//load light box button clicks
+//open
+$j(document).on('click', '#aoDataImportPaste', function () {
+      $j("#importPasteLb").fadeIn(250).css("display","flex");
+})
+//close
+$j(document).on('click', '#importPasteLb .aoCloseBtn', function () {     
+        $j(this).parent(".aoTabWrap").parent('.aoDataLbWrap').fadeOut(250);
+
+})
+//load data
+$j(document).on('click', '#aoLoadPasted', function () { 
+        pastedData = $j(this).parent(".aoBtnWrap").siblings(".aoFieldlb").children("textarea").val()//document.getElementById("importPasteLb")
+        setTimeout(loadPastedTile,100)
+       $j('#importPasteLb').fadeOut(250); 
+})
+//lb pop up
+$j(document).on('click', '.aoDataRemove', function () {
+        targetForm = $j(this).data('formnum');
+        
+        $j("#confirmLb").fadeIn(250).css("display","flex");
+})
+$j(document).on('click', '.aoCreateStringBtn', function () {
+        targetForm = $j(this).data('forge');
+        
+        $j("#forgeLb").fadeIn(250).css("display","flex");
+})
+//lb close
+$j(document).on('click', '#forgeLb .aoCloseBtn', function () {     
+        $j(this).parent('.aoTabWrap').parent('.aoDataLbWrap').fadeOut(250);
+        resetLightbox();
+})
+
+//toggle tabs
+$j(document).on('click', '.aoTabOff', function () {
+        $j(this).toggleClass('aoTabOn').toggleClass('aoTabOff');
+        $j(this).siblings('.aoDropDownTab ').toggleClass('aoTabOff').toggleClass('aoTabOn');
+        $j('#aoPubDropDown').fadeToggle(0)
+        $j('#aoResDropDown').fadeToggle(0)
+})
+//remove tile
+//btn yes
+$j(document).on('click', '.aoLbBtnYes', function () {
+       // deleteForm = $j(".aoDataWrap[data-form='"+targetForm+"']");
+        deleteForm = document.getElementById("tile"+targetForm+"")
+        deleteForm.remove();
+        //console.log(deleteForm)
+        $j(".aoDataLbWrap").fadeOut(250);
+})
+//btn no
+$j(document).on('click', '.aoLbBtnNo', function () {
+        $j(".aoDataLbWrap").fadeOut(250);
+})
+//create drop down lists from data
+//populate drop down lists
+ function creatDropDowns(){
+	 dateArray = Array.from(dateSet);	
+	 sessArray = Array.from(sessSet);	
+     expArray = Array.from(expSet);
+   
+	$j.each(expArray, function(index,value){
+		let btnData = value.replace(/[^\w\s]/gi, '').replace(/\s/g, '');
+		let btnText = value
+       // let expFlow = expMapFlow.get(btnText)
+		let newButton = $j("<div class='aoDataDropDownBtn aoDataDropDownBtnDisabled' data-input='"+btnData+"'><div class='aoDataCheckBox aoDataCheckBoxOff'></div><p>"+btnText+"</p></div>");
+        //append
+         $j("#aoExpDropDown .dropDownWrap").append(newButton);  
+    });
+    $j.each(sessArray, function(index,value){
+		let btnData = value.replace(/[^\w\s]/gi, '').replace(/\s/g, '');
+		let btnText = value
+
+		let newButton = $j("<div class='aoDataDropDownBtn aoDataDropDownBtnDisabled' data-input='"+btnData+"'><div class='aoDataCheckBox aoDataCheckBoxOff'></div><p>"+btnText+"</p></div>");
+        //append
+		$j("#aoSessDropDown .dropDownWrap").append(newButton);
+ 
+    });
+    $j.each(dateArray, function(index,value){
+		let btnData = dayMapper(value);
+		let btnText = value
+
+		let newButton = $j("<div class='aoDataDropDownBtn aoDataDropDownBtnDisabled' data-input='"+btnData+"'><div class='aoDataCheckBox aoDataCheckBoxOff'></div><p>"+btnData+"</p></div>");
+        //append
+		$j("#aoDateDropDown .dropDownWrap").append(newButton); 
+    });
+}
+//btn clicks for header X
+$j(document).on('click', '.aoDropDownHeader', function () {
+
+    if($j(this).children('.aoDataCrossBox').hasClass('aoDataCrossBoxOff')){
+        $j(this).children('.aoDataCrossBox').removeClass('aoDataCrossBoxOff').addClass('aoDataCrossBoxOn');
+        //make child checkboxes clickable
+         $j(this).siblings('.dropDownWrap').removeClass('menuFadeOn');
+         $j(this).siblings('.dropDownWrap').children('.aoDataDropDownBtn').removeClass('aoDataDropDownBtnDisabled').addClass('aoDataDropDownBtnEnabled')
+       generateArrays();
+    }
+   else if($j(this).children('.aoDataCrossBox').hasClass('aoDataCrossBoxOn')){
+        $j(this).children('.aoDataCrossBox').removeClass('aoDataCrossBoxOn').addClass('aoDataCrossBoxOff');
+          //make child checkboxes not-clickable
+         $j(this).siblings('.dropDownWrap').addClass('menuFadeOn');
+         $j(this).siblings('.dropDownWrap').children('.aoDataDropDownBtn').addClass('aoDataDropDownBtnDisabled').removeClass('aoDataDropDownBtnEnabled')
+       generateArrays();
+    }
+});
+//btn clicks for drop downs  
+$j(document).on('click', '.aoDataDropDownBtn', function () {
+
+    if($j(this).children('.aoDataCheckBox').hasClass('aoDataCheckBoxOff') && $j(this).hasClass('aoDataDropDownBtnEnabled')){
+        $j(this).children('.aoDataCheckBox').removeClass('aoDataCheckBoxOff').addClass('aoDataCheckBoxOn');
+       generateArrays();
+    }
+   else if($j(this).children('.aoDataCheckBox').hasClass('aoDataCheckBoxOn')&& $j(this).hasClass('aoDataDropDownBtnEnabled')){
+        $j(this).children('.aoDataCheckBox').removeClass('aoDataCheckBoxOn').addClass('aoDataCheckBoxOff');
+       generateArrays();
+    }
+});
+
+
+//generate URL string arrays
+let generateArrays = function(){
+     expString = [];
+     expAmp = [];
+     seshString = [];
+     seshAmp = [];
+     dateString = [];
+     dateAmp = [];
+//experience
+ if($j("#aoExpDropDown .aoDataCrossBox").hasClass("aoDataCrossBoxOn")){
+         expArr = [];
+     $j('#aoExpDropDown .aoDataCheckBoxOn').each(function () {
+            
+             let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')
+             expArr.push(Arr)
+        });
+        expString.push("expType="+expArr.join('&')) 
+        expAmp = "&"
+    }
+//session
+ if($j("#aoSessDropDown .aoDataCrossBox").hasClass("aoDataCrossBoxOn")){
+        let sessArr = [];
+     $j('#aoSessDropDown .aoDataCheckBoxOn').each(function () {
+            
+             let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')
+             sessArr.push(Arr)
+        });
+        seshString.push("seshType="+sessArr.join('&'))      
+        seshAmp = "&"  
+    }
+ //date
+ if($j("#aoDateDropDown .aoDataCrossBox").hasClass("aoDataCrossBoxOn")){
+         dateArr = [];
+     $j('#aoDateDropDown .aoDataCheckBoxOn').each(function () {
+            
+             let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')
+             dateArr.push(Arr)
+        });
+        dateString.push("dateInc="+dateArr.join('&'))  
+        dateAmp = "&"  
+    }
+
+    generateString();
+}
+//construct url output string
+let generateString = function(){
+    //construct string
+    urlString = ("?"+expString+expAmp+seshString+seshAmp+dateString+dateAmp).slice(0, -1);
+    //push it to preview box
+    document.getElementById("aoUrlString").innerHTML = urlString;
+    
+}
+$j(document).on('click', '#aoStringInsert', function () {
+   // document.getElementById("filter"+targetForm).innerHTML = urlString;
+    $j('#filter'+targetForm).val(urlString);
+    $j(this).parent('.aoBtnWrap').parent('.aoDropDownMod').parent('.aoDataLbWrap').fadeOut(250);
+    resetLightbox();
+});
+//reset lightbox
+let resetLightbox = function(){
+//reset checkboxes
+    $j('.aoDataCrossBox').removeClass('aoDataCrossBoxOn').addClass('aoDataCrossBoxOff'); 
+    $j('.aoDataCheckBox').removeClass('aoDataCheckBoxOn').addClass('aoDataCheckBoxOff'); 
+    $j('.dropDownWrap').addClass('menuFadeOn'); 
+    $j('.aoDataDropDownBtn').removeClass('aoDataDropDownBtnEnabled').addClass('aoDataDropDownBtnDisabled'); 
+     expString = [];
+     expAmp = [];
+     seshString = [];
+     seshAmp = [];
+     dateString = [];
+     dateAmp = [];
+     document.getElementById("aoUrlString").innerHTML = "";
+}
+$j(document).on('click', '.aoTestFilterBtn', function () {
+
+    let testFilterLink = $j(this).siblings('input').val();
+      window.open('https://www.ticketmaster.com.au/ausopen'+testFilterLink+'', '_blank');
+
+});
+$j(document).on('click', '#aoDataCopy', async function () {
+        //set the wait variable
+        const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+        const clipBoardData = featTileList
+        navigator.clipboard.writeText(clipBoardData)
+
+        $j("#dataCopiedNotification").fadeIn(500).css("display","flex")
+         await wait(2000);
+         $j("#dataCopiedNotification").fadeOut(500);
+});
+$j(document).on('click', '#aoDataSave', async function () {
+        //set the wait variable
+
+        const blob = new Blob([featTileList], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ao27_featureTiles.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        URL.revokeObjectURL(url);
+});
+//day mapper for URL
+function dayMapper(data){
+	switch (data){
+			default:return ""
+            case "2027-01-10":return "jan10";
+			case "2027-01-11":return "jan11";
+			case "2027-01-12":return "jan12";
+			case "2027-01-13":return "jan13";
+			case "2027-01-14":return "jan14";
+			case "2027-01-15":return "jan15";
+			case "2027-01-16":return "jan16";
+			case "2027-01-17":return "jan17";
+			case "2027-01-18":return "jan18";
+			case "2027-01-19":return "jan19";
+			case "2027-01-20":return "jan20";
+			case "2027-01-21":return "jan21";
+			case "2027-01-22":return "jan22";
+			case "2027-01-23":return "jan23";
+			case "2027-01-24":return "jan24";
+			case "2027-01-25":return "jan25";
+			case "2027-01-26":return "jan26";
+			case "2027-01-27":return "jan27";
+			case "2027-01-28":return "jan28";
+			case "2027-01-29":return "jan29";
+			case "2027-01-30":return "jan30";
+			case "2027-01-31":return "jan31";
+	}
+}
+//carousel tester
+let generatePreview = function(){
+    featTileList = ""
+    $j('.aoFeatureEvent').remove('.aoFeatureEvent')
+    featTileList = $j('#aoOutput').text();
+
+   loadFeatureTiles();
+};
+
+
+let loadFeatureTiles = function(){
+	let featTileDiv = ("#aoFeatureEvents")
+	let currentDatePull = new Date()
+	let options = {  day: '2-digit', month: '2-digit', year: 'numeric', timeZone: "Australia/Melbourne"};
+	let currentDate = new Intl.DateTimeFormat('en-AU', options).format(currentDatePull).split("/").reverse().join("/");
+	let currentDateNum = currentDate.replace("/","").replace("/",".")
+
+	cardCounter = 0;
+
+
+					//let featTileList = testFeatTiles//testFeatTiles;//;tilesData
+                   featTileListData  = JSON.parse(featTileList);
+					$j.each(featTileListData, function(key,value){
+						let startDate = value.date_start.replace("-","/").replace("-","/").split("/").reverse().join("/").replace("/","").replace("/",".");
+						let endDate = value.date_end.replace("-","/").replace("-","/").split("/").reverse().join("/").replace("/","").replace("/",".");
+
+						
+						//build tile 
+						let newFeatTile = $j("<div class='aoFeatureEvent' id='featCard0"
+						+value.order+"' data-filter='"
+						+value.exp_filter+"' data-name='"
+						+value.name+"' data-start='"
+						+value.date_start+"' data-end='"
+						+value.date_end+"' data-order='"
+						+value.order+"' data-imgm='"
+						+value.img_m+"' data-imgd='"
+						+value.img_d+"'><div class='aoOrderTag'>"
+						+value.order+"</div><div class='aoFeatTag'>"
+						+value.tag+"</div><div class='aoFeatHeroD'><img src='"
+						+value.img_d+"'></div></div></div>");
+						let newPip = $j("<div class='aoFeatPip aoFeatPipOff' data-featorder='"+value.order+"'></div>")
+                        //mobile
+                       	let newFeatTileMob = $j("<div class='aoFeatureEvent' id='featCard0"
+						+value.order+"' data-filter='"
+						+value.exp_filter+"' data-name='"
+						+value.name+"' data-start='"
+						+value.date_start+"' data-end='"
+						+value.date_end+"' data-order='"
+						+value.order+"' data-imgm='"
+						+value.img_m+"' data-imgd='"
+						+value.img_d+"'><div class='aoOrderTag'>"
+						+value.order+"</div><div class='aoFeatTag'>"
+						+value.tag+"</div><div class='aoFeatHeroM'><img src='"
+						+value.img_m+"'></div></div></div>");
+						//apends event data into an element
+						if((startDate <= currentDateNum) && (currentDateNum <= endDate)){ //(startDate <= currentDateNum) && (currentDateNum < endDate)
+							cardCounter ++
+								$j("#aoFeatureEvents").append(newFeatTile);
+                                $j("#aoFeatureEventsMob").append(newFeatTileMob);
+						} else if (currentDateNum > endDate){ 
+								//a$j("#aoFeatureEvents").append(newFeatTile).css("display","none");
+								//$j("#aoFeatEventPips").append(newPip).css("display","none");
+								
+						}
+						})	
+					
+				$j(".aoFeaturePh").remove(0)
+				setTimeout(sortFeatureTiles, 1000)	
+			//	setTimeout(setSrollerWidth, 1500)
+			//	setTimeout(stickyPips, 1500)
+}
+let sortFeatureTiles = function(){	
+//sort tiles
+				$j('#aoFeatureEvents .aoFeatureEvent').sort(function (a, b) {
+						return $j(a).data('order') - $j(b).data('order');						
+					})
+					.appendTo('#aoFeatureEvents');
+					
+				}
+</script>  
