@@ -575,23 +575,25 @@ let generateArrays = function(){
 //experience
  if($j("#aoExpDropDown .aoDataCrossBox").hasClass("aoDataCrossBoxOn")){
          expArr = [];
+         let token = "URL"
      $j('#aoExpDropDown .aoDataCheckBoxOn').each(function () {
             
-             let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')
+             let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')+token
              expArr.push(Arr)
         });
-        expString.push("expType="+expArr+"URL".join('&')) 
+        expString.push("expType="+expArr.join('&')) 
         expAmp = "&"
     }
 //session
  if($j("#aoSessDropDown .aoDataCrossBox").hasClass("aoDataCrossBoxOn")){
         let sessArr = [];
+        let token = "URL"
      $j('#aoSessDropDown .aoDataCheckBoxOn').each(function () {
             
-             let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')
+             let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')+token
              sessArr.push(Arr)
         });
-        seshString.push("seshType="+sessArr+"URL".join('&'))      
+        seshString.push("seshType="+sessArr+token.join('&'))      
         seshAmp = "&"  
     }
  //date
