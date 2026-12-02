@@ -132,12 +132,12 @@
 
     <div id="aoDataMod">
         <h1>AO CAROUSEL BUILDER</h1>
-     <!--   <div class="aoDataInstructions">
+        <div class="aoDataInstructions">
             <div>(Step 1) You can import the current carousel from ticketmaster.com.au/ausopen, paste full json data from a previous file or start from scratch by hitting the (+) Add Tile button.</div>
             <div>(Step 2) Enter the needed information into EVERY field. You can use the 'Create Filters From AO Data' to populate from all current, valid AO event data.</div>
             <div>(Step 3) Click the "Generate Data &amp; Preview" button. This will fill the output box with the finished data and generate a preview of the carousel for both desktop &amp; mobile.</div>
             <div>(Step 4) Click the "Generate Carousel Data" button. This will fill the output box with the finished data and generate a preview of the carousel for both desktop &amp; mobile.</div>
-        </div>-->
+        </div>
          <div class="aoBtnWrap">
             <div id="aoDataImportLive" class="aoDataBtn">Import Current Carousel Data</div>
             <div id="aoDataImportPaste" class="aoDataBtn">Paste Carousel from Previous File</div>
@@ -284,6 +284,7 @@
 <!---->
 <script type="text/javascript">
     ///copy output, help step by step. paste in previous data, mmove the remove button to bottom left, update/add icons
+    //add links to feature tiles preview
 	$j = jQuery.noConflict();
 
     let outputDiv = $j("#aoOutput")
@@ -579,7 +580,7 @@ let generateArrays = function(){
              let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')
              expArr.push(Arr)
         });
-        expString.push("expType="+expArr.join('&')) 
+        expString.push("expType="+expArr+"URL".join('&')) 
         expAmp = "&"
     }
 //session
@@ -590,7 +591,7 @@ let generateArrays = function(){
              let Arr = $j(this).parent('.aoDataDropDownBtn').data('input')
              sessArr.push(Arr)
         });
-        seshString.push("seshType="+sessArr.join('&'))      
+        seshString.push("seshType="+sessArr+"URL".join('&'))      
         seshAmp = "&"  
     }
  //date
@@ -650,11 +651,14 @@ $j(document).on('click', '#aoDataCopy', async function () {
 
         $j("#dataCopiedNotification").fadeIn(500).css("display","flex")
          await wait(2000);
-         $j("#dataCopiedNotification").fadeOut(500);
+        $j("#dataCopiedNotification").fadeOut(500);
 });
 $j(document).on('click', '#aoDataSave', async function () {
         //set the wait variable
-
+        const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+        $j("#dataCopiedNotification").fadeIn(500).css("display","flex")
+         await wait(2000);
+        $j("#dataCopiedNotification").fadeOut(500);
         const blob = new Blob([featTileList], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
 
@@ -772,6 +776,9 @@ let sortFeatureTiles = function(){
 						return $j(a).data('order') - $j(b).data('order');						
 					})
 					.appendTo('#aoFeatureEvents');
-					
+                $j('#aoFeatureEventsMob .aoFeatureEvent').sort(function (a, b) {
+						return $j(a).data('order') - $j(b).data('order');						
+					})
+					.appendTo('#aoFeatureEventsMob');
 				}
 </script>  
