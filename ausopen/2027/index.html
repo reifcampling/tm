@@ -285,9 +285,9 @@ page_title = "Australian Open 2027, 10 - 31 JAN | AO Reserve | Melbourne | Austr
 	.evenAvailTag{width:auto;height:23px;border-radius:23px;position: absolute;top:4px;right:4px;display:none;opacity: 0;padding:5px 10px 5px 10px;font-family:'poppins', 'Averta', sans-serif;font-size:12px;line-height:16px;text-align: center;font-weight:700;box-sizing: border-box !important;}
 
 	.aoTicketsAvail{display:none !important;}
-	.aoFewTicketsAvail{background:var(--ao-green);color:var(--ao-dgrey);opacity: 1;display:inline-block !important;}
+	.aoFewTicketsAvail{background:var(--ao-green);color:var(--ao-dgrey);opacity: 1;border:1px solid var(--ao-dgrey);display:inline-block !important;}
 	.aoFewTicketsAvail:after{content: "SELLING FAST";text-transform: uppercase;}
-	.aoTicketsNotAvail{background:var(--ao-orang);color:var(--ao-dgrey);opacity: 1;display:inline-block !important;}
+	.aoTicketsNotAvail{background:var(--ao-orang);color:var(--ao-dgrey);opacity: 1;border:1px solid var(--ao-dgrey);display:inline-block !important;}
 	.aoTicketsNotAvail:after{content: "limited availability";text-transform: uppercase;}
 	.resaleAvail{display:none;}
 	.resaleNotAvail{display:block;}
@@ -685,9 +685,9 @@ page_title = "Australian Open 2027, 10 - 31 JAN | AO Reserve | Melbourne | Austr
 	.evenAvailTag{width:auto;height:23px;border-radius:23px;position: absolute;top:4px;right:4px;display:none;opacity: 0;padding:5px 10px 5px 10px;font-family:'poppins', 'Averta', sans-serif;font-size:12px;line-height:16px;text-align: center;font-weight:700;box-sizing: border-box !important;}
 
 	.aoTicketsAvail{display:none !important;}
-	.aoFewTicketsAvail{background:var(--ao-green);color:var(--ao-dgrey);opacity: 1;display:inline-block !important;}
+	.aoFewTicketsAvail{background:var(--ao-green);color:var(--ao-dgrey);opacity: 1;border:1px solid var(--ao-dgrey);display:inline-block !important;}
 	.aoFewTicketsAvail:after{content: "SELLING FAST";text-transform: uppercase;}
-	.aoTicketsNotAvail{background:var(--ao-orang);color:var(--ao-dgrey);opacity: 1;display:inline-block !important;}
+	.aoTicketsNotAvail{background:var(--ao-orang);color:var(--ao-dgrey);opacity: 1;border:1px solid var(--ao-dgrey);display:inline-block !important;}
 	.aoTicketsNotAvail:after{content: "limited availability";text-transform: uppercase;}
 	.resaleAvail{display:none;}
 	.resaleNotAvail{display:block;}
@@ -1244,7 +1244,7 @@ Mastercard is a registered trademark, and the circles design is a trademark of M
 	//notes: date filtering and counters next, 
 	$j = jQuery.noConflict();
 	//the server name could change so I put it here so it was easy to find
-	let availLocation = "https://d1qeon7qw4jcrw.cloudfront.net/ao_sandbox";
+	let availLocation = "https://d1qeon7qw4jcrw.cloudfront.net/ao";
 	//TM only link >>> https://dixntprqcqdcg.cloudfront.net/ao_tm
 	//sandbox link >>> https://d1qeon7qw4jcrw.cloudfront.net/ao_sandbox
 	//prod link    >>> https://d1qeon7qw4jcrw.cloudfront.net/ao
@@ -2783,6 +2783,7 @@ let parseDateIncURL = function(){
 			urlDateIncFilter.push(urlDateIncFound);
 			
 			//activate day btn
+			$j("#pub-date-list-div .dateListActive").removeClass('datelistActive').addClass('datelist');
 			$j("#pub-date-list-div").children('.aoCalWrap').children('#'+urlDateIncFound).removeClass('datelist').addClass('datelistActive');
 	}
 	});
@@ -2880,7 +2881,7 @@ function aoSortMapper(data){
 			case "NIGHTSESSION":return "2";
 			case "ALLDAY":return "3";		
 	}};
-//map event IDs from archtics to universal ID for resale indicator
+//map event IDs from archtics to universal ID for resale indicator K8vZ9174NN0
 function idMapper(data){
 	switch (data){
 			default:return ""
@@ -2968,7 +2969,13 @@ function idMapper(data){
 			case "27RLA13N":return "17a8v0G6unZXonS";
 			case "27RLA14N":return "17a8v0G6unZX-nz";
 			case "27RLA15N":return "17a8v0G6unZXsnD";
-
+			//kids tennis day
+			case "27RLAKRM":return "1APZk4SGkd6F9c1";
+			case "27RLAKRL":return "1APZk4SGkexS43O";
+			//AO Live
+			case "27L115LT":return "17a8v0G62eJD7K4";
+			case "27JCA131":return "17a8v0G62eIk79x";
+			case "27L129LT":return "17a8v0G62eIp7bL";
 	}
 }
 //availability tags
@@ -2981,10 +2988,10 @@ function aoAvailMapper(data){
 	}
 }
 let AOAvailCall = function(){
-
+//attraciton ID K8vZ9174NN0
   	$j.ajax({
                type: 'GET',
-               url: "https://953lrs6ve3.execute-api.us-east-1.amazonaws.com/prod/?events=17a8v0G6ulpGJpn,17a8v0G6uBF_vbV,17a8v0G6uBF_obU,17a8v0G6uBF_obz,17a8v0G6uBF_-bX,17a8v0G6uBEdxtw,17a8v0G6uBEdwtV,17a8v0G6uBEdwtM,17a8v0G6uBE7ety,17a8v0G6uBE7etD,17a8v0G6uDFRV5x,17a8v0G6uDa9VGR,17a8v0G6uDaX0uE,17a8v0G6uDaX0uc,17a8v0G6uDGZ73F,17a8v0G6uD2dVbo,17a8v0G6uD2U7_x,17a8v0G6uD2U7_P,17a8v0G6uD2Uf_t,17a8v0G6uD2Uf_l,17a8v0G6uD4wVt3,17a8v0G6utDQsqZ,17a8v0G6unhgN2s,17a8v0G6unhgS2U,17a8v0G6unhgS2y,17a8v0G6unhgS2H,17a8v0G6unhUd8Z,17a8v0G6unhUd8d,17a8v0G6unhUK8A,17a8v0G6unhUK81,17a8v0G6unhUN8G,17a8v0G6unhUN82,17a8v0G6unhUS8p,17a8v0G6unhUS8b,17a8v0G6unhMd8Q,17a8v0G6unhMd8q,17a8v0G6unhMK8L,17a8v0G6utUesKQ,17a8v0G6unfq3mZ,17a8v0G6unfqxme,17a8v0G6unfqwmA,17a8v0G6unfqwma,17a8v0G6unfremG,17a8v0G6unfr3mC,17a8v0G6unfr3m8,17a8v0G6unfrxm4,17a8v0G6unfrwm_,17a8v0G6unfrwmh,17a8v0G6unfLemL,17a8v0G6unfL3m-,17a8v0G6unfLxmN,17a8v0G6unfLxmP,17a8v0G6unfLwmE,17a8v0G6uE_8JgS,17a8v0G6unZgsIB,17a8v0G6unZUvtv,17a8v0G6unZUot7,17a8v0G6unZU-tF,17a8v0G6unZUst8,17a8v0G6unZMvt9,17a8v0G6unZMot_,17a8v0G6unZM-tj,17a8v0G6unZMst-,17a8v0G6unZzvtJ,17a8v0G6unZzvtN,17a8v0G6unZD-ts,17a8v0G6unZD-tz,17a8v0G6unZDstB,17a8v0G6unZHvtH,17a8v0G6unZHotT,17a8v0G6unZH-n1,17a8v0G6unZHsn8,17a8v0G6unZWvnf,17a8v0G6unZWonq,17a8v0G6unZW-nt,17a8v0G6unZWsnc,17a8v0G6unZXvnR,17a8v0G6unZXonS,17a8v0G6unZX-nz,17a8v0G6unZXsnD",
+               url: "https://953lrs6ve3.execute-api.us-east-1.amazonaws.com/prod/?events=17a8v0G6ulpGJpn,17a8v0G6uBF_vbV,17a8v0G6uBF_obU,17a8v0G6uBF_obz,17a8v0G6uBF_-bX,17a8v0G6uBEdxtw,17a8v0G6uBEdwtV,17a8v0G6uBEdwtM,17a8v0G6uBE7ety,17a8v0G6uBE7etD,17a8v0G6uDFRV5x,17a8v0G6uDa9VGR,17a8v0G6uDaX0uE,17a8v0G6uDaX0uc,17a8v0G6uDGZ73F,17a8v0G6uD2dVbo,17a8v0G6uD2U7_x,17a8v0G6uD2U7_P,17a8v0G6uD2Uf_t,17a8v0G6uD2Uf_l,17a8v0G6uD4wVt3,17a8v0G6utDQsqZ,17a8v0G6unhgN2s,17a8v0G6unhgS2U,17a8v0G6unhgS2y,17a8v0G6unhgS2H,17a8v0G6unhUd8Z,17a8v0G6unhUd8d,17a8v0G6unhUK8A,17a8v0G6unhUK81,17a8v0G6unhUN8G,17a8v0G6unhUN82,17a8v0G6unhUS8p,17a8v0G6unhUS8b,17a8v0G6unhMd8Q,17a8v0G6unhMd8q,17a8v0G6unhMK8L,17a8v0G6utUesKQ,17a8v0G6unfq3mZ,17a8v0G6unfqxme,17a8v0G6unfqwmA,17a8v0G6unfqwma,17a8v0G6unfremG,17a8v0G6unfr3mC,17a8v0G6unfr3m8,17a8v0G6unfrxm4,17a8v0G6unfrwm_,17a8v0G6unfrwmh,17a8v0G6unfLemL,17a8v0G6unfL3m-,17a8v0G6unfLxmN,17a8v0G6unfLxmP,17a8v0G6unfLwmE,17a8v0G6uE_8JgS,17a8v0G6unZgsIB,17a8v0G6unZUvtv,17a8v0G6unZUot7,17a8v0G6unZU-tF,17a8v0G6unZUst8,17a8v0G6unZMvt9,17a8v0G6unZMot_,17a8v0G6unZM-tj,17a8v0G6unZMst-,17a8v0G6unZzvtJ,17a8v0G6unZzvtN,17a8v0G6unZD-ts,17a8v0G6unZD-tz,17a8v0G6unZDstB,17a8v0G6unZHvtH,17a8v0G6unZHotT,17a8v0G6unZH-n1,17a8v0G6unZHsn8,17a8v0G6unZWvnf,17a8v0G6unZWonq,17a8v0G6unZW-nt,17a8v0G6unZWsnc,17a8v0G6unZXvnR,17a8v0G6unZXonS,17a8v0G6unZX-nz,17a8v0G6unZXsnD,17a8v0G62eJD7K4,17a8v0G62eIk79x,17a8v0G62eIp7bL",
                dataType: 'html',
 				success: function(data) {
 					var availData = JSON.parse(data);
@@ -3045,6 +3052,7 @@ let imageLoader = function(){
 //Feature Tiles
 $j(document).on('click', ".aoFeatureEvent", function () {
 	let featFilter = $j(this).data('filter');
+	resetGP();
 	//window.history.pushState("object or string", "Title", "new url");
 
 	var refreshURL = window.location.protocol + "//" + window.location.host + window.location.pathname + featFilter;    
@@ -3062,58 +3070,54 @@ let loadFeatureTiles = function(){
 	let currentDate = new Intl.DateTimeFormat('en-AU', options).format(currentDatePull).split("/").reverse().join("/");
 	let currentDateNum = currentDate.replace("/","").replace("/",".")
 
-	let testFeatTiles =      [
-      {
-      "name": "One Point Slam",
-      "date_start": "01-07-2026",
-      "date_end": "01-02-2027",
-      "order": 1,
-      "img_d": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_onePointSlam_235x150.png",
-      "img_m": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_onePointSlam_180x180.png",
-      "tag": "13 JAN",
-      "exp_filter": "?dateInc=jan13"
-    },
-      {
-      "name": "Mens Final",
-      "date_start": "01-07-2026",
-      "date_end": "01-02-2027",
-      "order": 2,
-      "img_d": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_mens_finals_235x150.png",
-      "img_m": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_mens_finals_180x180.png",
-      "tag": "31 JAN",
-      "exp_filter": "?dateInc=jan31"
-    },
-        {
-      "name": "Womens Final",
-      "date_start": "01-07-2026",
-      "date_end": "01-02-2027",
-      "order": 3,
-      "img_d": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_womens_finals_235x150.png",
-      "img_m": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_womens_finals_180x180.png",
-      "tag": "30 Jan",
-      "exp_filter": "?dateInc=jan30"
-     },
-    {
-      "name": "Mens Semi",
-      "date_start": "01-07-2026",
-      "date_end": "01-02-2027",
-      "order":4,
-      "img_d": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_mens_semifinals_235x150.png",
-      "img_m": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_mens_semifinals_180x180.png",
-      "tag": "29 JAN",
-      "exp_filter": "?dateInc=jan29"
-    },
-        {
-      "name": "Womens Semi",
-      "date_start": "01-07-2026",
-      "date_end": "01-02-2027",
-      "order": 5,
-      "img_d": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_womens_semi_finals_235x150.png",
-      "img_m": "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_womens_semi_finals_180x180.png",
-      "tag": "28 JAN",
-      "exp_filter": "?dateInc=jan28"
-    }
-   ]
+/*	let testFeatTiles =     [
+
+{"name" : "Benny Benassi",
+"order" : 1,
+"date_start" : "17-11-2026",
+"date_end" : "31-02-2027",
+"tag" : "31 JAN",
+"exp_filter" : "?expType=AOLIVE&dateInc=jan31",
+"img_d" : "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_BennyBenassi_235x150.png",
+"img_m":"https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_BennyBenassi_180x180.png"},
+
+{"name" : "Ru Paul",
+"order" : 2,
+"date_start" : "17-11-2026",
+"date_end" : "31-02-2027",
+"tag" : "29 JAN",
+"exp_filter" : "?expType=AOLIVE&dateInc=jan29",
+"img_d" : "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_RuPaul_235x150.png",
+"img_m":"https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_RuPaul_180x180.png"},
+
+{"name" : "Girls Dont Sync",
+"order" : 3,
+"date_start" : "17-11-2026",
+"date_end" : "31-02-2027",
+"tag" : "15 JAN",
+"exp_filter" : "?expType=AOLIVE&dateInc=jan15",
+"img_d" : "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_GirlsDontSync_ 235x150.png",
+"img_m":"https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_GirlsDontSync_180x180.png"},
+
+{"name" : "One Point Slam",
+"order" : 4,
+"date_start" : "17-11-2026",
+"date_end" : "31-02-2027",
+"tag" : "13 JAN",
+"exp_filter" : "?dateInc=jan13",
+"img_d" : "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_onePointSlam_235x150.png",
+"img_m":"https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_onePointSlam_180x180.png"},
+
+{"name" : "Womens Final",
+"order" : 5,
+"date_start" : "17-11-2026",
+"date_end" : "31-02-2027",
+"tag" : "30 JAN",
+"exp_filter" : "?dateInc=jan30",
+"img_d" : "https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_womens_finals_235x150.png",
+"img_m":"https://s1.ticketm.net/tm/en-au/img/static/ausopen/2027/featuretiles/ao27_womens_finals_180x180.png"},
+
+]*/
 
 
 	cardCounter = 0;
@@ -3123,7 +3127,7 @@ let loadFeatureTiles = function(){
                dataType: 'html',
 				success: function(data) {
 					let tilesData = JSON.parse(data);
-					let featTileList = testFeatTiles//testFeatTiles;//;tilesData
+					let featTileList = tilesData//testFeatTiles;//;tilesData
 
 					$j.each(featTileList, function(key,value){
 						let startDate = value.date_start.replace("-","/").replace("-","/").split("/").reverse().join("/").replace("/","").replace("/",".");
