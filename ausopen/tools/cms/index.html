@@ -375,7 +375,6 @@ let createNewTile = function(){
 
 }
 $j(document).on('click', '#aoDataAdd', function () {
-      console.log(formCount)
     createNewTile();
 })
 //import data from current live data 
@@ -409,7 +408,7 @@ let createImportTile = function(){
                             //fade in tile
                             $j("#tile"+formCount+"").fadeIn(1000).css("display","flex");
                             formCount ++
-                              console.log(formCount)
+
 					});
 
 				},
@@ -417,11 +416,12 @@ let createImportTile = function(){
 				}
                 
 			}) 
-  console.log(formCount)
+
 }
 $j(document).on('click', '#aoDataImportLive', function () {
-      console.log(formCount)
+    
     createImportTile();
+     SortPastedFields();
 })
 //paste data from previous file
 //import data from current live data 
@@ -447,7 +447,6 @@ let loadPastedTile = function(){
                 //fade in tile
                 $j("#tile"+order+"").fadeIn(1000).css("display","flex");
                     formCount ++
-                     console.log(formCount)
 				});
          //
    
