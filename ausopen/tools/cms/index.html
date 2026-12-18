@@ -94,9 +94,9 @@
     .aoLbBtn{width:75px;height:auto;padding:4px 15px;margin:0px;border-radius:5px;color:#fff;text-align: center;display:inline-block;cursor:pointer}
     .aoLbBtnNo{background:var(--tm-lgrey);}
     .aoLbBtnYes{background:var(--tm-blue)}
-    #dataCopiedNotification{width:300px;height:80px;position: fixed;top:50px;left:0;right:0;margin:0px auto;background:var(--tm-blue);border:1px solid #fff;border-radius:8px;display:none;align-items: center;justify-content: center;overflow: hidden;box-shadow:0px 0px 4px 8px rgba(0,0,0,.2);}
-    #dataCopiedNotification span{height:8px;width:100%;position: absolute;bottom:0;left:0;right:0;background:var(--ao-dblue);animation: slide 2s linear;}
-    #dataCopiedNotification p{font-size:22px;line-height:22px;font-weight:900;color:#fff;margin:0px;padding:0px;text-align: center;}
+    #dataCopiedNotification,#dataSavedNotification{width:330px;height:80px;position: fixed;top:50px;left:0;right:0;margin:0px auto;background:var(--tm-blue);border:1px solid #fff;border-radius:8px;display:none;align-items: center;justify-content: center;overflow: hidden;box-shadow:0px 0px 4px 8px rgba(0,0,0,.2);}
+    #dataCopiedNotification span,#dataSavedNotification span{height:8px;width:100%;position: absolute;bottom:0;left:0;right:0;background:var(--ao-dblue);animation: slide 2s linear;}
+    #dataCopiedNotification p,#dataSavedNotification p{font-size:22px;line-height:22px;font-weight:900;color:#fff;margin:0px;padding:0px;text-align: center;}
 
     @keyframes slide {
         from{width:100%;}
@@ -213,6 +213,7 @@
 </div>
 <!--copied notice-->
 <div id="dataCopiedNotification"><p>text copied to clipboard...</p><span></span></div>
+<div id="dataSavedNotification"><p>json file saved to downloads...</p><span></span></div>
 <!--light box are you sure-->
 <div id="confirmLb" class="aoDataLbWrap">
 
@@ -366,19 +367,20 @@
     })
 //create new blank tile 
 let createNewTile = function(){
-
+    formCount ++
     let newTile = $j('<div id="tile'+formCount+'" data-form="'+formCount+'" class="aoDataWrap"><div data-formnum="'+formCount+'" class="aoDataBtn aoDataRemove">Remove #'+formCount+'</div><div class="aoField"><label for="name'+formCount+'">Name:</label><input id="name'+formCount+'" name="name'+formCount+'" type="text" placeholder="AO Finals" value="AO Finals"></div><div class="aoField"><label for="dateS'+formCount+'">Date Start:</label><input id="dateS'+formCount+'" name="dateS'+formCount+'" type="text" placeholder="23-01-2026"  value="23-01-2026"></div><div class="aoField"><label for="order'+formCount+'">Order:</label><input id="order'+formCount+'" name="order'+formCount+'" type="text" placeholder="'+formCount+'" value="'+formCount+'"></div><div class="aoField"><label for="dateE'+formCount+'">Date End:</label><input id="dateE'+formCount+'" name="dateE'+formCount+'" type="text" placeholder="31-02-2027" value="31-02-2027"></div><div class="aoField"><label for="tag'+formCount+'">Tag:</label><input id="tag'+formCount+'" name="tag'+formCount+'" type="text" placeholder="01 JAN" value="01 JAN"></div><div class="aoField"><label for="deskimg'+formCount+'">Desk img url:</label><input id="deskimg'+formCount+'" name="deskimg'+formCount+'" type="text" placeholder="https://placehold.co/235x150"  value="https://placehold.co/235x150"></div><div class="aoField"><label for="mobimg'+formCount+'">Mob img url:</label><input id="mobimg'+formCount+'" name="mobimg'+formCount+'" type="text" placeholder="https://placehold.co/235x150"  value="https://placehold.co/235x150"></div><div class="aoField aoFieldx2"><label for="filter'+formCount+'">Filters:</label><div  class="aoCreateStringBtn" data-forge="'+formCount+'">Create Filters From AO Data</div><input id="filter'+formCount+'" name="filter'+formCount+'" type="text" placeholder="AOFinalsURL" value="AOFinalsURL"><div class="aoTestFilterBtn" data-test="'+formCount+'">Test Filter</div></div></div>');
 
     $j("#aoDataForms").append(newTile);
     $j("#tile"+formCount+"").fadeIn(1000).css("display","flex");
-    formCount ++
+
 }
 $j(document).on('click', '#aoDataAdd', function () {
+      console.log(formCount)
     createNewTile();
 })
 //import data from current live data 
 let createImportTile = function(){
-        let formCount = 1;
+        formCount = 0;
 
 		$j.ajax({
 				type: 'GET',
@@ -407,21 +409,24 @@ let createImportTile = function(){
                             //fade in tile
                             $j("#tile"+formCount+"").fadeIn(1000).css("display","flex");
                             formCount ++
+                              console.log(formCount)
 					});
 
 				},
 				error: function (xhr, ajaxOptions, thrownError) { //if the retrieve is unsuccessful then we need to handle that somehow
 				}
+                
 			}) 
-
+  console.log(formCount)
 }
 $j(document).on('click', '#aoDataImportLive', function () {
+      console.log(formCount)
     createImportTile();
 })
 //paste data from previous file
 //import data from current live data 
 let loadPastedTile = function(){
-        let formCount = 1;
+        formCount = 0;
 
 		let featTiles = JSON.parse(pastedData);
 
@@ -436,16 +441,29 @@ let loadPastedTile = function(){
 		let imgM = value.img_m;
 		let tag = value.tag;
              //new tile with pre populated data
-            let newTile = $j('<div id="tile'+formCount+'" data-form="'+formCount+'" class="aoDataWrap"><div data-formnum="'+formCount+'" class="aoDataBtn aoDataRemove">Remove #'+formCount+'</div><div class="aoField"><label for="name'+formCount+'">Name:</label><input id="name'+formCount+'" name="name'+formCount+'" type="text" placeholder="'+name+'" value="'+name+'"></div><div class="aoField"><label for="dateS'+formCount+'">Date Start:</label><input id="dateS'+formCount+'" name="dateS'+formCount+'" type="text" placeholder="'+dateStart+'"  value="'+dateStart+'"></div><div class="aoField"><label for="order'+order+'">Order:</label><input id="order'+order+'" name="order'+order+'" type="text" placeholder="'+order+'" value="'+order+'"></div><div class="aoField"><label for="dateE'+formCount+'">Date End:</label><input id="dateE'+formCount+'" name="dateE'+formCount+'" type="text" placeholder='+dateEnd+'" value="'+dateEnd+'"></div><div class="aoField"><label for="tag'+formCount+'">Tag:</label><input id="tag'+formCount+'" name="tag'+formCount+'" type="text" placeholder="'+tag+'" value="'+tag+'"></div><div class="aoField"><label for="deskimg'+formCount+'">Desk img url:</label><input id="deskimg'+formCount+'" name="deskimg'+formCount+'" type="text" placeholder="'+imgD+'"  value="'+imgD+'"></div><div class="aoField"><label for="mobimg'+formCount+'">Mob img url:</label><input id="mobimg'+formCount+'" name="mobimg'+formCount+'" type="text" placeholder="'+imgM+'"  value="'+imgM+'"></div><div class="aoField aoFieldx2"><label for="filter'+formCount+'">Filters:</label><div  class="aoCreateStringBtn" data-forge="'+formCount+'">Create Filters From AO Data</div><input id="filter'+formCount+'" name="filter'+formCount+'" type="text" placeholder="'+expFilter+'" value="'+expFilter+'"><div class="aoTestFilterBtn" data-test="'+formCount+'">Test Filter</div></div></div>');
+            let newTile = $j('<div id="tile'+order+'" data-form="'+order+'" class="aoDataWrap"><div data-formnum="'+order+'" class="aoDataBtn aoDataRemove">Remove #'+order+'</div><div class="aoField"><label for="name'+order+'">Name:</label><input id="name'+order+'" name="name'+order+'" type="text" placeholder="'+name+'" value="'+name+'"></div><div class="aoField"><label for="dateS'+order+'">Date Start:</label><input id="dateS'+order+'" name="dateS'+order+'" type="text" placeholder="'+dateStart+'"  value="'+dateStart+'"></div><div class="aoField"><label for="order'+order+'">Order:</label><input id="order'+order+'" name="order'+order+'" type="text" placeholder="'+order+'" value="'+order+'"></div><div class="aoField"><label for="dateE'+order+'">Date End:</label><input id="dateE'+order+'" name="dateE'+order+'" type="text" placeholder='+dateEnd+'" value="'+dateEnd+'"></div><div class="aoField"><label for="tag'+order+'">Tag:</label><input id="tag'+order+'" name="tag'+order+'" type="text" placeholder="'+tag+'" value="'+tag+'"></div><div class="aoField"><label for="deskimg'+order+'">Desk img url:</label><input id="deskimg'+order+'" name="deskimg'+order+'" type="text" placeholder="'+imgD+'"  value="'+imgD+'"></div><div class="aoField"><label for="mobimg'+order+'">Mob img url:</label><input id="mobimg'+order+'" name="mobimg'+order+'" type="text" placeholder="'+imgM+'"  value="'+imgM+'"></div><div class="aoField aoFieldx2"><label for="filter'+order+'">Filters:</label><div  class="aoCreateStringBtn" data-forge="'+order+'">Create Filters From AO Data</div><input id="filter'+order+'" name="filter'+order+'" type="text" placeholder="'+expFilter+'" value="'+expFilter+'"><div class="aoTestFilterBtn" data-test="'+order+'">Test Filter</div></div></div>');
                 //append
                 $j("#aoDataForms").append(newTile);
                 //fade in tile
-                $j("#tile"+formCount+"").fadeIn(1000).css("display","flex");
+                $j("#tile"+order+"").fadeIn(1000).css("display","flex");
                     formCount ++
+                     console.log(formCount)
 				});
          //
+   
+         SortPastedFields();
 
 }
+//sort pasted fields into correct order
+let SortPastedFields = function(){
+			
+			$j('#aoDataForms .aoDataWrap').sort(function (a, b) {
+				return $j(a).data('form') - $j(b).data('form');
+			})
+			.appendTo('#aoDataForms');
+
+}
+
 //load light box button clicks
 //open
 $j(document).on('click', '#aoDataImportPaste', function () {
@@ -658,9 +676,9 @@ $j(document).on('click', '#aoDataCopy', async function () {
 $j(document).on('click', '#aoDataSave', async function () {
         //set the wait variable
         const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-        $j("#dataCopiedNotification").fadeIn(500).css("display","flex")
+        $j("#dataSavedNotification").fadeIn(500).css("display","flex")
          await wait(2000);
-        $j("#dataCopiedNotification").fadeOut(500);
+        $j("#dataSavedNotification").fadeOut(500);
         const blob = new Blob([featTileList], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
 
